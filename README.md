@@ -56,57 +56,86 @@ Hekto is a feature-rich, full-stack e-commerce platform designed to provide a se
 
 ---
 
-## 📁 System Architecture
+## 📁 Detailed Project Structure
 
-The project is organized as a monorepo for simplified development and deployment:
+### Backend (`/backend`)
 
-```text
-hekto/
-├── frontend/             # React/Vite client application
-│   ├── src/              # Logic, Components, Redux slices
-│   └── public/           # Static assets and icons
-├── backend/              # Node.js/Express server
-│   ├── src/              # API controllers, Routes, Services
-│   └── prisma/           # Schema definitions and migrations
-└── README.md             # Consolidated documentation
-```
+- **`src/server.ts`**: Entry point for initializing the server.
+- **`src/app.ts`**: Main Express app setup (middlewares, root routes).
+- **`src/app/config/index.ts`**: Centralized configuration management using `dotenv`.
+- **`src/app/modules/`**: Contains business logic separated by domains (Auth, User, Product, Order, etc.).
+  - Each module typically includes: `controller`, `service`, `interface`, `route`, and `validation`.
+- **`src/app/middlewares/`**: Global middlewares like `globalErrorHandler`, `auth`, and `validateRequest`.
+- **`src/app/routes/`**: Centralized routing hub connecting all individual module routes.
+- **`prisma/`**: Database schema management and migration history.
+
+### Frontend (`/frontend`)
+
+- **`src/main.tsx`**: React application entry point.
+- **`src/redux/`**: Managed state using Redux Toolkit and API services with RTK Query.
+  - **`features/`**: Redux slices and logic for specific domains (Cart, Shop, Products, etc.).
+- **`src/pages/`**: View components for the application.
+  - **`dashboard/`**: Specialized pages for Admin and Vendor dashboards.
+- **`src/components/`**: Atomic and reusable UI components (Buttons, Inputs, Modals).
+- **`src/layouts/`**: Structural components for defining page shells.
+- **`src/routes/`**: Route definitions using React Router with protection guards.
+- **`src/assets/`**: Static assets like images and global stylesheets.
 
 ---
 
-## 🚀 Setup & Installation
+## � Environment Configuration
 
-### Prerequisites
+The project uses centralized configuration for environment variables. Follow the steps below to set up your local environment:
 
-- Node.js (Latest LTS)
-- npm or yarn
-- PostgreSQL or a Prisma-compatible database
-- Environment variables for Cloudinary, JWT, and Payment Gateways.
+### Backend Envs (`backend/.env`)
 
-### Quick Start
+Copy `backend/.env.example` to `backend/.env` and fill in:
 
-1. **Clone and Enter Workspace:**
+- **`PORT`**: Server listening port (default: 3000).
+- **`DATABASE_URL`**: Prisma connection string (PostgreSQL).
+- **`BCRYPT_SALT`**: Complexity for password hashing.
+- **`ADMIN_JWT_SECRET` / `USER_JWT_SECRET`**: Secrets for secure authentication.
+- **`CLOUDINARY_*`**: Credentials for image hosting services.
+- **`STORE_ID` / `SIGNATURE_KEY`**: Aamarpay payment gateway credentials.
 
-   ```bash
-   git clone <repository-url>
-   cd hekto
-   ```
+### Frontend Envs (`frontend/.env`)
 
-2. **Backend Configuration:**
+Create `frontend/.env` based on `frontend/.env.example` and add:
 
-   ```bash
-   cd backend
-   npm install
-   # Configure .env with DATABASE_URL, JWT_SECRET, CLOUDINARY_URL
-   npx prisma generate
-   npm run start:dev
-   ```
+- **`VITE_API_BASE_URL`**: The URL of your running backend API.
 
-3. **Frontend Configuration:**
-   ```bash
-   cd ../frontend
-   npm install
-   npm run dev
-   ```
+---
+
+## ⚙️ Getting Started
+
+### 1. Clone & Install
+
+```bash
+git clone <repository-url>
+cd hekto
+# Install dependencies for both parts
+cd backend && npm install
+cd ../frontend && npm install
+```
+
+### 2. Database Setup
+
+```bash
+cd backend
+# Ensure your .env is configured
+npx prisma migrate dev
+npx prisma generate
+```
+
+### 3. Run Development Servers
+
+```bash
+# Backend (from /backend)
+npm run start:dev
+
+# Frontend (from /frontend)
+npm run dev
+```
 
 ---
 

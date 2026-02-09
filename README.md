@@ -1,154 +1,151 @@
 # Hekto - End-to-End E-Commerce Ecosystem
 
-Hekto is a feature-rich, full-stack e-commerce platform designed to provide a seamless shopping experience for customers, efficient management tools for vendors, and comprehensive oversight for administrators. Built with a modern, scalable architecture, Hekto integrates a robust Node.js/Express backend with a dynamic React/Redux frontend.
+Hekto is a comprehensive, full-stack e-commerce solution designed for modern digital commerce. It provides a seamless shopping experience for customers, efficient management tools for vendors, and administrative oversight. The platform is built on a scalable architecture, integrating a Node.js/Express backend with a React/Redux frontend.
 
 ---
 
-## 🔗 Project Links
+## Project Links
 
 - **Live Application:** [hekto-1a747.web.app](https://hekto-1a747.web.app/)
 - **API Documentation:** [hekto-server.vercel.app](https://hekto-server.vercel.app/)
 
 ---
 
-## 👥 User Roles & Features
+## User Roles and Features
 
-### 🔐 Administrator
+### Administrator
 
-- **User Management:** Full control over user accounts, including the ability to suspend or delete accounts.
-- **Vendor Moderation:** Review, approve, or blacklist vendor shops to ensure platform quality.
-- **Category Management:** Dynamically create and organize product categories.
-- **Platform Oversight:** Monitor high-level metrics, payment transitions, and overall system activity.
+- **Account Management:** Oversight of all user accounts with abilities to suspend or remove users.
+- **Vendor Governance:** Review and moderation of vendor shops to maintain platform standards.
+- **Category Control:** Dynamic management of product categories and site organization.
+- **Platform Analytics:** Monitoring of system metrics, transaction status, and administrative activity.
 
-### 🏪 Vendor
+### Vendor
 
-- **Shop Management:** Create and customize professional shop profiles.
-- **Product Lifecycle:** Add, edit, duplicate, or remove products within their specific inventory.
-- **Order Fulfillment:** Monitor real-time inventory levels and track order history.
-- **Customer Engagement:** Respond directly to customer reviews and ratings.
+- **Shop Profile:** Creation and customization of digital storefronts.
+- **Product Management:** Full CRUD (Create, Read, Update, Delete) capabilities for products and inventory.
+- **Order Tracking:** Real-time monitoring of sales, inventory levels, and order history.
+- **Customer Relations:** Management of product reviews and direct feedback responses.
 
-### 🛍️ Customer
+### Customer
 
-- **Advanced Discovery:** Explore products with high-performance filtering, search, and mega-menu navigation.
-- **Smart Cart:** Real-time quantity management with vendor-specific logic.
-- **Seamless Checkout:** Secure payment processing integrated with Aamarpay and coupon support.
-- **Personalized Experience:** View order history, track purchases, and follow favorite shops.
-
----
-
-## 🛠️ Technology Stack
-
-### Frontend (Client-Side)
-
-- **Core Framework:** React.js (v18) with TypeScript for type-safety.
-- **State Management:** Redux Toolkit & RTK Query for efficient data fetching and global state.
-- **Styling & UI:** Tailwind CSS, Radix UI, and Lucide Icons for a modern, responsive interface.
-- **Animations:** Framer Motion for smooth, professional transitions.
-- **Form Handling:** React Hook Form & Zod for robust client-side validation.
-
-### Backend (Server-Side)
-
-- **Runtime:** Node.js with Express.js (TypeScript).
-- **ORM:** Prisma for type-safe database interactions with PostgreSQL.
-- **Authentication:** JWT-based session management with Bcrypt password hashing.
-- **File Management:** Cloudinary integration via Multer for high-performance image hosting.
-- **Communications:** Nodemailer for automated transactional emails and notifications.
+- **Discovery Engine:** Advanced product search, multi-level filtering, and intuitive navigation.
+- **Cart Logic:** Intelligent shopping cart system with vendor-specific handling.
+- **Secure Checkout:** Integration with Aamarpay for secure payments and coupon-based discounts.
+- **Personalized Access:** Order history tracking, profile management, and shop following features.
 
 ---
 
-## 📁 Detailed Project Structure
+## Technical Specifications
 
-### Backend (`/backend`)
+### Frontend Architecture
 
-- **`src/server.ts`**: Entry point for initializing the server.
-- **`src/app.ts`**: Main Express app setup (middlewares, root routes).
-- **`src/app/config/index.ts`**: Centralized configuration management using `dotenv`.
-- **`src/app/modules/`**: Contains business logic separated by domains (Auth, User, Product, Order, etc.).
-  - Each module typically includes: `controller`, `service`, `interface`, `route`, and `validation`.
-- **`src/app/middlewares/`**: Global middlewares like `globalErrorHandler`, `auth`, and `validateRequest`.
-- **`src/app/routes/`**: Centralized routing hub connecting all individual module routes.
-- **`prisma/`**: Database schema management and migration history.
+| Component        | Technology                     |
+| :--------------- | :----------------------------- |
+| Framework        | React.js (v18) with TypeScript |
+| State Management | Redux Toolkit & RTK Query      |
+| Styling          | Tailwind CSS & Radix UI        |
+| Typography/Icons | Lucide React                   |
+| Animations       | Framer Motion                  |
+| Validation       | React Hook Form & Zod          |
 
-### Frontend (`/frontend`)
+### Backend Architecture
 
-- **`src/main.tsx`**: React application entry point.
-- **`src/redux/`**: Managed state using Redux Toolkit and API services with RTK Query.
-  - **`features/`**: Redux slices and logic for specific domains (Cart, Shop, Products, etc.).
-- **`src/pages/`**: View components for the application.
-  - **`dashboard/`**: Specialized pages for Admin and Vendor dashboards.
-- **`src/components/`**: Atomic and reusable UI components (Buttons, Inputs, Modals).
-- **`src/layouts/`**: Structural components for defining page shells.
-- **`src/routes/`**: Route definitions using React Router with protection guards.
-- **`src/assets/`**: Static assets like images and global stylesheets.
-
----
-
-## � Environment Configuration
-
-The project uses centralized configuration for environment variables. Follow the steps below to set up your local environment:
-
-### Backend Envs (`backend/.env`)
-
-Copy `backend/.env.example` to `backend/.env` and fill in:
-
-- **`PORT`**: Server listening port (default: 3000).
-- **`DATABASE_URL`**: Prisma connection string (PostgreSQL).
-- **`BCRYPT_SALT`**: Complexity for password hashing.
-- **`ADMIN_JWT_SECRET` / `USER_JWT_SECRET`**: Secrets for secure authentication.
-- **`CLOUDINARY_*`**: Credentials for image hosting services.
-- **`STORE_ID` / `SIGNATURE_KEY`**: Aamarpay payment gateway credentials.
-
-### Frontend Envs (`frontend/.env`)
-
-Create `frontend/.env` based on `frontend/.env.example` and add:
-
-- **`VITE_API_BASE_URL`**: The URL of your running backend API.
+| Component      | Technology              |
+| :------------- | :---------------------- |
+| Runtime        | Node.js                 |
+| Framework      | Express.js (TypeScript) |
+| Database/ORM   | Prisma with PostgreSQL  |
+| Authentication | JWT & Bcrypt            |
+| File Hosting   | Cloudinary              |
+| Communication  | Nodemailer              |
 
 ---
 
-## ⚙️ Getting Started
+## Directory Structure
 
-### 1. Clone & Install
+### Backend (/backend)
+
+- **src/server.ts**: Entry point for server initialization.
+- **src/app.ts**: Express application configuration and middleware integration.
+- **src/app/config/index.ts**: Centralized environment variable management.
+- **src/app/modules/**: Domain-driven modules (Auth, User, Product, Order).
+- **src/app/middlewares/**: Global handlers (Error Handling, Auth, Validation).
+- **prisma/**: Database schema definitions and migrations.
+
+### Frontend (/frontend)
+
+- **src/main.tsx**: Application bootstrap.
+- **src/redux/**: State management logic and RTK Query services.
+- **src/pages/**: Application views including specialized dashboard components.
+- **src/components/**: Atomic UI components and reusable modules.
+- **src/routes/**: Navigation logic and route protection guards.
+
+---
+
+## Environment Configuration
+
+### Backend Variable Requirements
+
+| Variable                     | Description                          |
+| :--------------------------- | :----------------------------------- |
+| `PORT`                       | Server listener port                 |
+| `DATABASE_URL`               | PostgreSQL connection string         |
+| `ADMIN_JWT_SECRET`           | Secret key for administrative tokens |
+| `USER_JWT_SECRET`            | Secret key for customer tokens       |
+| `CLOUDINARY_URL`             | Image hosting credentials            |
+| `STORE_ID` / `SIGNATURE_KEY` | Aamarpay payment gateway keys        |
+
+### Frontend Variable Requirements
+
+| Variable            | Description                              |
+| :------------------ | :--------------------------------------- |
+| `VITE_API_BASE_URL` | Destination URL for backend API services |
+
+---
+
+## Getting Started
+
+### 1. Installation
 
 ```bash
-git clone <repository-url>
-cd hekto
-# Install dependencies for both parts
+git clone https://github.com/monishatBaishnab/hekto-e-commerce.git
+cd hekto-e-commerce
+# Install project-wide dependencies
 cd backend && npm install
 cd ../frontend && npm install
 ```
 
-### 2. Database Setup
+### 2. Database Initialization
 
 ```bash
 cd backend
-# Ensure your .env is configured
+# Ensure .env is properly configured before running migrations
 npx prisma migrate dev
 npx prisma generate
 ```
 
-### 3. Run Development Servers
+### 3. Execution
 
 ```bash
-# Backend (from /backend)
-npm run start:dev
+# Start Backend Development Server
+cd backend && npm run start:dev
 
-# Frontend (from /frontend)
-npm run dev
+# Start Frontend Development Server
+cd ../frontend && npm run dev
 ```
 
 ---
 
-## ✨ Key Highlights
+## Key Performance Indicators
 
-- **Mobile-First Design:** Optimized for a premium experience on every device.
-- **Infinite Scrolling:** Smooth data loading for large product catalogs.
-- **Secure Transactions:** Integrated Aamarpay for reliable e-commerce payments.
-- **Scalable Architecture:** Paginated APIs and clean separation of concerns.
+- **High Responsiveness:** Optimized for mobile, tablet, and desktop viewports.
+- **Data Efficiency:** Paginated API endpoints and infinite scrolling for large datasets.
+- **Security Standards:** Industry-standard JWT authentication and password encryption.
 
 ---
 
-## 📜 License
+## License
 
 This project is licensed under the MIT License.
 
